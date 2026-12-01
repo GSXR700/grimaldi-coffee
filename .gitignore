@@ -1,0 +1,37 @@
+# Agent orchestration & root documentation (local only)
+.agents/
+/*.md
+
+# Dependencies
+node_modules/
+
+# Build & framework outputs
+.next/
+out/
+build/
+.vercel/
+coverage/
+
+# Environment & secrets
+.env
+.env.*
+
+# Runtime local data
+data/*.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TypeScript & Next.js generated types
+*.tsbuildinfo
+next-env.d.ts

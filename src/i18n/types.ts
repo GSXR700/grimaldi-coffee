@@ -1,0 +1,143 @@
+import type { AllergenId, MenuCategoryId } from "@/data/menu-data";
+
+export interface Dictionary {
+  splashSubtitle: string;
+  nav: {
+    home: string;
+    story: string;
+    menu: string;
+    events: string;
+    contact: string;
+    book: string;
+    language: string;
+    daylight: string;
+    evening: string;
+  };
+  hero: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    ctaBook: string;
+    ctaMenu: string;
+    openDaily: string;
+  };
+  story: {
+    label: string;
+    headline: string;
+    body: string;
+    milestone1925Title: string;
+    milestone1925Desc: string;
+    milestoneVersiliaTitle: string;
+    milestoneVersiliaDesc: string;
+    milestoneTodayTitle: string;
+    milestoneTodayDesc: string;
+  };
+  menu: {
+    label: string;
+    title: string;
+    subtitle: string;
+    tabs: Record<MenuCategoryId, string>;
+    allergenTitle: string;
+    allergenHint: string;
+    allergenReset: string;
+    allergenExcludedCount: string;
+    signatureBadge: string;
+    vegetarianBadge: string;
+    emptyState: string;
+    allergens: Record<AllergenId, string>;
+  };
+  events: {
+    label: string;
+    title: string;
+    subtitle: string;
+    upcomingTab: string;
+    archiveTab: string;
+    featuredTag: string;
+    spotsLeft: string;
+    soldOut: string;
+    bookEvent: string;
+    pastEdition: string;
+    hostedBy: string;
+    perGuest: string;
+  };
+  booking: {
+    title: string;
+    subtitle: string;
+    step1Title: string;
+    step2Title: string;
+    step3Title: string;
+    zoneLabel: string;
+    zoneSalaTitle: string;
+    zoneSalaDesc: string;
+    zoneBarTitle: string;
+    zoneBarDesc: string;
+    guestsLabel: string;
+    guestsUnit: string;
+    dateLabel: string;
+    serviceLabel: string;
+    lunchWindow: string;
+    dinnerWindow: string;
+    slotsLabel: string;
+    noSlots: string;
+    nameLabel: string;
+    phoneLabel: string;
+    emailLabel: string;
+    notesLabel: string;
+    notesPlaceholder: string;
+    back: string;
+    next: string;
+    confirm: string;
+    submitting: string;
+    confirmedTitle: string;
+    confirmedSubtitle: string;
+    referenceLabel: string;
+    downloadIcs: string;
+    callUs: string;
+    whatsappUs: string;
+    close: string;
+    newBooking: string;
+    errorGeneric: string;
+  };
+  location: {
+    label: string;
+    title: string;
+    addressLabel: string;
+    hoursLabel: string;
+    phoneLabel: string;
+    whatsappLabel: string;
+    directionsCta: string;
+    openInMaps: string;
+  };
+  languageModal: {
+    title: string;
+    searchPlaceholder: string;
+    noResults: string;
+  };
+  cookie: {
+    title: string;
+    description: string;
+    acceptAll: string;
+    rejectOptional: string;
+    customize: string;
+    savePreferences: string;
+    functionalTitle: string;
+    functionalDesc: string;
+    alwaysActive: string;
+    statisticsTitle: string;
+    statisticsDesc: string;
+    marketingTitle: string;
+    marketingDesc: string;
+    privacyLink: string;
+    cookieLink: string;
+  };
+  footer: {
+    tagline: string;
+    navigationTitle: string;
+    contactsTitle: string;
+    legalTitle: string;
+    privacyPolicy: string;
+    cookiePolicy: string;
+    cookiePreferences: string;
+    rightsReserved: string;
+  };
+}

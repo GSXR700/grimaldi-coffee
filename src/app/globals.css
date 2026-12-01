@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "react-loading-skeleton/dist/skeleton.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+:root,
+[data-atmosphere="daylight"] {
+  --cg-primary: #6e1e32;
+  --cg-primary-hover: #581627;
+  --cg-on-primary: #ffffff;
+  --cg-primary-container: #f5dde2;
+  --cg-on-primary-container: #3e0c19;
+
+  --cg-secondary: #2a4b43;
+  --cg-on-secondary: #ffffff;
+  --cg-secondary-container: #dceae6;
+  --cg-on-secondary-container: #142c26;
+
+  --cg-tertiary: #c59b5f;
+  --cg-on-tertiary: #1a1214;
+  --cg-tertiary-container: #f6ead6;
+  --cg-on-tertiary-container: #3a2a12;
+
+  --cg-surface: #fbf8f6;
+  --cg-surface-low: #f3ece8;
+  --cg-surface-container: #eae0da;
+  --cg-surface-elevated: #ffffff;
+  --cg-on-surface: #1f171a;
+  --cg-on-surface-muted: #625359;
+  --cg-outline: rgba(31, 23, 26, 0.11);
+  --cg-outline-strong: rgba(31, 23, 26, 0.22);
+
+  --cg-glass-bg: rgba(251, 248, 246, 0.78);
+  --cg-glass-border: rgba(31, 23, 26, 0.09);
+  --cg-shadow-soft: 0 12px 32px rgba(31, 23, 26, 0.08);
+  --cg-shadow-elevated: 0 24px 64px rgba(31, 23, 26, 0.14);
+
+  --cg-skeleton-base: #eae0da;
+  --cg-skeleton-highlight: #f5efeb;
+}
+
+[data-atmosphere="evening"] {
+  --cg-primary: #8c2942;
+  --cg-primary-hover: #a1334f;
+  --cg-on-primary: #ffffff;
+  --cg-primary-container: rgba(140, 41, 66, 0.28);
+  --cg-on-primary-container: #ffd8e0;
+
+  --cg-secondary: #3f6e62;
+  --cg-on-secondary: #ffffff;
+  --cg-secondary-container: rgba(63, 110, 98, 0.24);
+  --cg-on-secondary-container: #cbe5de;
+
+  --cg-tertiary: #d4ad73;
+  --cg-on-tertiary: #161012;
+  --cg-tertiary-container: rgba(212, 173, 115, 0.18);
+  --cg-on-tertiary-container: #f4dec0;
+
+  --cg-surface: #161012;
+  --cg-surface-low: #21181b;
+  --cg-surface-container: #2d2125;
+  --cg-surface-elevated: #261c20;
+  --cg-on-surface: #f7f1ee;
+  --cg-on-surface-muted: #b9a9af;
+  --cg-outline: rgba(247, 241, 238, 0.11);
+  --cg-outline-strong: rgba(247, 241, 238, 0.22);
+
+  --cg-glass-bg: rgba(26, 19, 22, 0.76);
+  --cg-glass-border: rgba(255, 255, 255, 0.11);
+  --cg-shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --cg-shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  --cg-skeleton-base: #2a1f23;
+  --cg-skeleton-highlight: #3a2b30;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cg-surface);
+  color: var(--cg-on-surface);
+}
+
+body {
+  background-color: var(--cg-surface);
+  color: var(--cg-on-surface);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 280ms ease, color 280ms ease;
+  overflow-x: hidden;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.glass-surface {
+  background-color: var(--cg-glass-bg);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--cg-glass-border);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Focus visible accessibility ring */
+:focus-visible {
+  outline: 2px solid var(--cg-primary);
+  outline-offset: 2px;
+}
+
+/* MapLibre popup override for M3 look */
+.maplibregl-popup-content {
+  border-radius: 20px !important;
+  padding: 14px 16px !important;
+  background: var(--cg-surface-elevated) !important;
+  color: var(--cg-on-surface) !important;
+  border: 1px solid var(--cg-outline) !important;
+  box-shadow: var(--cg-shadow-elevated) !important;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif !important;
+}
+
+.maplibregl-popup-close-button {
+  color: var(--cg-on-surface-muted) !important;
+  font-size: 18px !important;
+  padding: 6px 10px !important;
+  right: 4px !important;
+  top: 4px !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: var(--cg-surface-elevated) !important;
+  border-bottom-color: var(--cg-surface-elevated) !important;
+}
+
+/* OpenFreeMap Evening Dark-Wine Canvas Filter (scoped strictly to map canvas, never markers/controls) */
+.cg-map-evening .maplibregl-canvas {
+  filter: invert(92%) hue-rotate(196deg) saturate(0.62) brightness(0.84) contrast(1.06);
+}
+
+.cg-map-daylight .maplibregl-canvas {
+  filter: saturate(0.88) contrast(1.02);
+}
+
+/* Attribution pill styling */
+.maplibregl-ctrl-attrib {
+  background: var(--cg-glass-bg) !important;
+  color: var(--cg-on-surface-muted) !important;
+  backdrop-filter: blur(12px);
+  border-radius: 999px !important;
+  padding: 2px 8px !important;
+  margin: 10px !important;
+  font-size: 10px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: var(--cg-on-surface-muted) !important;
+}
+
+/* Pulsing Cafè Grimaldi wine marker & live user dot */
+@keyframes cg-pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+.cg-marker-pulse {
+  animation: cg-pulse-ring 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
