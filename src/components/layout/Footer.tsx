@@ -10,23 +10,24 @@ export function Footer() {
   const { dict, extra, openCookiePrefs, openLanguageModal } = useApp();
 
   return (
-    <footer className="border-t border-white/10 bg-[#1B0E12] pb-28 pt-16 text-[#F7F1EE] md:pb-14">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
-          {/* Brand Vertical White Logo */}
-          <div className="space-y-4">
-            <Image
-              src={BRAND.assets.logoVerticalWhite}
-              alt={BRAND.name}
-              width={230}
-              height={96}
-              style={{ width: "auto" }}
-              className="h-24 w-auto object-contain"
-            />
-            <p className="max-w-xs text-sm leading-relaxed text-[#C9B8BE]">
-              {dict.footer.tagline}
-            </p>
-            <div className="flex items-center gap-3 pt-1">
+    <div className="px-2.5 pb-2.5 sm:px-4 sm:pb-4">
+      <footer className="overflow-hidden rounded-[20px] border border-white/10 bg-[#1B0E12] pb-28 pt-16 text-[#F7F1EE] shadow-lg md:pb-12">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+            {/* Brand Vertical White Logo */}
+            <div className="flex flex-col items-center space-y-4 text-center md:items-start md:text-left">
+              <Image
+                src={BRAND.assets.logoVerticalWhite}
+                alt={BRAND.name}
+                width={230}
+                height={96}
+                style={{ width: "auto" }}
+                className="h-24 w-auto object-contain"
+              />
+              <p className="max-w-xs text-sm leading-relaxed text-[#C9B8BE]">
+                {dict.footer.tagline}
+              </p>
+              <div className="flex items-center justify-center gap-3 pt-1 md:justify-start">
               <a
                 href={BRAND.contact.instagramHref}
                 target="_blank"
@@ -182,7 +183,8 @@ export function Footer() {
             {BRAND.coordinates.lng.toFixed(4)}° E · Marina di Pietrasanta
           </p>
         </div>
-      </div>
-    </footer>
+        </div>
+      </footer>
+    </div>
   );
 }
